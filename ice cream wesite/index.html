@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frosty Scoops - Premium Artisan Ice Cream</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Poppins & Fredoka -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .font-heading {
+            font-family: 'Fredoka', cursive;
+        }
+
+        /* Cool Theme Custom Colors & Styles */
+        :root {
+            --cool-cyan: #E0F7FA;
+            --mint-green: #A8E6CF;
+            --frost-white: #F8FDFF;
+            --berry-pink: #FF8B94;
+            --accent-peach: #FFD3B6;
+            --deep-navy: #1A2A3A;
+        }
+
+        body {
+            background-color: var(--frost-white);
+            color: var(--deep-navy);
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-nav {
+            background: rgba(248, 253, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Float & Pulse Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(-3deg); }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .animate-float-slow {
+            animation: float-slow 6s ease-in-out infinite;
+        }
+
+        /* Hover Zoom & Card Effects */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -10px rgba(0, 180, 216, 0.15);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E0F7FA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A8E6CF;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF8B94;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 w-full z-40 glass-nav transition-all duration-300 border-b border-cyan-100/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center space-x-2 group">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-cyan-300 to-emerald-200 flex items-center justify-center text-2xl text-pink-500 shadow-md group-hover:scale-110 transition-transform">
+                    🍦
+                </div>
+                <div>
+                    <span class="font-heading text-2xl font-bold bg-gradient-to-r from-teal-600 via-cyan-600 to-pink-500 bg-clip-text text-transparent">kuch bhi </span>
+                    <span class="block text-[10px] tracking-widest text-teal-600 font-semibold uppercase -mt-1">Cool Delights</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-slate-700">
+                <a href="#home" class="hover:text-pink-500 transition-colors py-1">Home</a>
+                <a href="#flavors" class="hover:text-pink-500 transition-colors py-1">Flavors</a>
+                <a href="#specials" class="hover:text-pink-500 transition-colors py-1">Specials</a>
+                <a href="#about" class="hover:text-pink-500 transition-colors py-1">About Us</a>
+                <a href="#reviews" class="hover:text-pink-500 transition-colors py-1">Reviews</a>
+                <a href="#contact" class="hover:text-pink-500 transition-colors py-1">Contact</a>
+            </nav>
+
+            <!-- Actions: Search & Scoop Bucket Cart Toggle -->
+            <div class="flex items-center space-x-4">
+                <button id="cartToggleBtn" class="relative p-2.5 rounded-full bg-cyan-100/80 hover:bg-pink-100 text-teal-800 hover:text-pink-600 transition-all shadow-sm">
+                    <i class="fa-solid font-bold fa-ice-cream text-xl"></i>
+                    <span id="cartBadge" class="absolute -top-1 -right-1 bg-pink-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold shadow-md">0</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-2xl text-slate-700 focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-cyan-100 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="block py-2 text-slate-700 hover:text-pink-500 font-medium mobile-link">Home</a>
+            <a href="#flavors" class="block py-2 text-slate-700 hover:text-pink-500 font-medium mobile-link">Flavors</a>
+            <a href="#specials" class="block py-2 text-slate-700 hover:text-pink-500 font-medium mobile-link">Specials</a>
+            <a href="#about" class="block py-2 text-slate-700 hover:text-pink-500 font-medium mobile-link">About Us</a>
+            <a href="#reviews" class="block py-2 text-slate-700 hover:text-pink-500 font-medium mobile-link">Reviews</a>
+            <a href="#contact" class="block py-2 text-slate-700 hover:text-pink-500 font-medium mobile-link">Contact</a>
+        </div>
+    </header>
+
+    <!-- Section 1: Hero Banner -->
+    <section id="home" class="relative pt-28 pb-20 md:pt-36 md:pb-32 overflow-hidden bg-gradient-to-b from-cyan-100/70 via-emerald-50/50 to-white">
+        <!-- Background Floating Elements -->
+        <div class="absolute top-20 left-10 text-4xl opacity-40 animate-float">🍨</div>
+        <div class="absolute top-40 right-12 text-5xl opacity-40 animate-float-slow">🍧</div>
+        <div class="absolute bottom-10 left-1/4 text-3xl opacity-30 animate-float">🍒</div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="text-center md:text-left space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/80 border border-teal-200 shadow-sm">
+                        <span class="text-pink-500 text-lg">✨</span>
+                        <span class="text-xs sm:text-sm font-semibold text-teal-800 uppercase tracking-wider">100% Organic & Handcrafted</span>
+                    </div>
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-800 leading-tight">
+                         <span class="bg-gradient-to-r from-teal-500 via-cyan-500 to-pink-500 bg-clip-text text-transparent">Frosty Delight</span> In Every Scoop!
+                    </h1>
+                    <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto md:mx-0">
+                        "Scoop into happiness! Handcrafted, super-creamy ice creams made fresh daily to melt your heart and cool your soul."
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-2">
+                        <a href="#flavors" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-teal-400 via-emerald-400 to-cyan-500 text-white font-semibold text-center shadow-lg shadow-cyan-200/60 hover:shadow-cyan-300/80 hover:scale-105 transition-all">
+                            Explore Flavors <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#specials" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-teal-700 font-semibold text-center border border-teal-200 shadow-sm hover:bg-teal-50 transition-all">
+                            Today's Deals 🏷️
+                        </a>
+                    </div>
+
+                    <!-- Mini Highlights -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200/80">
+                        <div>
+                            <p class="font-heading text-2xl font-bold text-teal-600">30+</p>
+                            <p class="text-xs text-slate-500">Unique Flavors</p>
+                        </div>
+                        <div>
+                            <p class="font-heading text-2xl font-bold text-pink-500">100%</p>
+                            <p class="text-xs text-slate-500">Fresh Ingredients</p>
+                        </div>
+                        <div>
+                            <p class="font-heading text-2xl font-bold text-cyan-600">4.9★</p>
+                            <p class="text-xs text-slate-500">Customer Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Floating Hero Image -->
+                <div class="relative flex justify-center">
+                    <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-cyan-200 via-teal-100 to-pink-200 absolute -z-10 blur-2xl opacity-70"></div>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80" alt="Special Ice Cream Cone" class="w-72 sm:w-96 h-80 sm:h-[420px] object-cover rounded-3xl shadow-2xl animate-float border-4 border-white">
+                        
+                        <!-- Floating Badge 1 -->
+                        <div class="absolute -bottom-6 -left-6 glass-card p-3 sm:p-4 rounded-2xl shadow-xl flex items-center space-x-3 border border-white">
+                            <div class="p-2.5 bg-pink-100 rounded-xl text-pink-500 text-2xl">🍓</div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500">Top Choice</p>
+                                <p class="text-sm font-bold text-slate-800">Berry Blast Sorbet</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 2 -->
+                        <div class="absolute -top-4 -right-4 glass-card p-3 rounded-2xl shadow-xl flex items-center space-x-2 border border-white">
+                            <span class="text-yellow-400 text-lg">⚡</span>
+                            <span class="text-xs font-bold text-teal-800">Super Chilled & Fresh</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Catalog / Flavors Gallery -->
+    <section id="flavors" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+                <span class="text-pink-500 text-sm font-bold tracking-wider uppercase bg-pink-50 px-3 py-1 rounded-full">Scoop Paradise</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-800">Discover Our Ice Cream Flavors</h2>
+                <p class="text-slate-600 text-sm sm:text-base">Filter through our creamy classics, fruit sorbets, and vegan delights to find your dream flavor.</p>
+            </div>
+
+            <!-- Search and Filter Controls -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-10">
+                <!-- Search Bar -->
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="searchInput" placeholder="Search flavors (e.g. Mango, Mint)..." class="w-full pl-11 pr-4 py-3 rounded-full border border-cyan-200 bg-cyan-50/40 text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex items-center space-x-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none" id="categoryFilters">
+                    <button data-category="all" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-teal-500 text-white shadow-md">All</button>
+                    <button data-category="cream" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-cyan-100">Creamy Classics</button>
+                    <button data-category="fruit" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-cyan-100">Fruit Sorbet</button>
+                    <button data-category="vegan" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-cyan-100">Vegan Friendly</button>
+                    <button data-category="sundae" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-cyan-100">Sundaes & Cones</button>
+                </div>
+            </div>
+
+            <!-- Ice Cream Cards Grid -->
+            <div id="flavorGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dynamic Ice Cream Cards generated by JS -->
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noResults" class="hidden text-center py-12">
+                <p class="text-4xl mb-3">🍦🔍</p>
+                <h3 class="text-xl font-bold text-slate-700">No matching flavors found!</h3>
+                <p class="text-slate-500 text-sm">Try searching for something else like "Vanilla" or "Sorbet".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Special Offers & Countdown -->
+    <section id="specials" class="py-16 bg-gradient-to-r from-teal-500 via-cyan-600 to-pink-500 text-white relative overflow-hidden">
+        <!-- Decorative Circle Gradients -->
+        <div class="absolute -top-12 -left-12 w-48 h-48 bg-white/10 rounded-full blur-xl"></div>
+        <div class="absolute -bottom-12 -right-12 w-64 h-64 bg-black/10 rounded-full blur-xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                
+                <div>
+                    <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-3">🔥 Flash Deal Of The Day</span>
+                    <h2 class="font-heading text-3xl sm:text-5xl font-bold mb-4">Summer Chill Triple Scoop Deluxe!</h2>
+                    <p class="text-cyan-50 text-base sm:text-lg mb-6">Get 3 handcrafted artisan scoops in a freshly baked waffle bowl with hot fudge and sprinkles at 35% OFF!</p>
+
+                    <!-- Countdown Timer -->
+                    <div class="flex space-x-3 sm:space-x-4 mb-8">
+                        <div class="bg-white/20 backdrop-blur-md rounded-2xl p-3 text-center min-w-[70px] border border-white/30">
+                            <span id="hours" class="font-heading text-2xl sm:text-3xl font-bold block">05</span>
+                            <span class="text-[11px] text-cyan-100 uppercase font-semibold">Hours</span>
+                        </div>
+                        <div class="bg-white/20 backdrop-blur-md rounded-2xl p-3 text-center min-w-[70px] border border-white/30">
+                            <span id="minutes" class="font-heading text-2xl sm:text-3xl font-bold block">42</span>
+                            <span class="text-[11px] text-cyan-100 uppercase font-semibold">Mins</span>
+                        </div>
+                        <div class="bg-white/20 backdrop-blur-md rounded-2xl p-3 text-center min-w-[70px] border border-white/30">
+                            <span id="seconds" class="font-heading text-2xl sm:text-3xl font-bold block">18</span>
+                            <span class="text-[11px] text-cyan-100 uppercase font-semibold">Secs</span>
+                        </div>
+                    </div>
+
+                    <button onclick="claimOffer()" class="px-8 py-3.5 rounded-full bg-white text-teal-800 font-bold hover:bg-pink-100 hover:text-pink-600 transition-all shadow-xl">
+                        Claim Offer - $4.99 <span class="line-through text-slate-400 text-sm ml-1">$7.99</span>
+                    </button>
+                </div>
+
+                <!-- Special Deal Card/Image -->
+                <div class="flex justify-center">
+                    <div class="glass-card p-4 sm:p-6 rounded-3xl max-w-md w-full text-slate-800 shadow-2xl relative">
+                        <span class="absolute -top-3 -right-3 bg-pink-500 text-white font-bold text-xs px-3 py-1.5 rounded-full shadow-lg">Save 35%</span>
+                        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=600&q=80" alt="Special Sundae" class="w-full h-64 object-cover rounded-2xl mb-4">
+                        <h3 class="font-heading text-xl font-bold">Triple Berry Sundae Deluxe</h3>
+                        <p class="text-slate-500 text-xs mt-1">Topped with fresh raspberries, blueberries & organic honey drizzle.</p>
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-2xl font-bold text-teal-600">$4.99</span>
+                            <button onclick="addToCart(99, 'Triple Berry Sundae Deluxe', 4.99, 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=200&q=80')" class="px-5 py-2 bg-pink-500 hover:bg-pink-600 text-white font-semibold rounded-full text-sm shadow-md transition-all">
+                                Add to Scoop Bucket
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: About Us & Quality Craftsmanship -->
+    <section id="about" class="py-20 bg-cyan-50/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Quality Grid Images -->
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=500&q=80" alt="Fresh Milk" class="w-full h-48 sm:h-60 object-cover rounded-3xl shadow-md border-2 border-white">
+                    <img src="https://images.unsplash.com/photo-1488900128323-21503983257e?auto=format&fit=crop&w=500&q=80" alt="Fresh Fruits" class="w-full h-48 sm:h-60 object-cover rounded-3xl shadow-md border-2 border-white mt-8">
+                </div>
+
+                <!-- Text Info -->
+                <div class="space-y-6">
+                    <span class="text-teal-600 font-bold text-sm uppercase tracking-wider bg-teal-100 px-3 py-1 rounded-full">Our Story & Secret</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-800">Crafted With Pure Love & Fresh Organic Dairy</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        At <strong>Frosty Scoops</strong>, we believe ice cream should be a pure, joyful experience. Every single batch is churned slowly using 100% pasture-raised organic milk and real fruits sourced from local farmers.
+                    </p>
+
+                    <!-- Features List -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start space-x-3 p-3 bg-white rounded-2xl shadow-sm border border-cyan-100">
+                            <div class="text-2xl p-2 bg-emerald-100 rounded-xl text-emerald-600">🌿</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">100% Natural</h4>
+                                <p class="text-xs text-slate-500">No artificial preservatives or colorants.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-white rounded-2xl shadow-sm border border-cyan-100">
+                            <div class="text-2xl p-2 bg-pink-100 rounded-xl text-pink-600">🐮</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Fresh Cream</h4>
+                                <p class="text-xs text-slate-500">Pure pasture-raised organic dairy.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-white rounded-2xl shadow-sm border border-cyan-100">
+                            <div class="text-2xl p-2 bg-amber-100 rounded-xl text-amber-600">🥭</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Real Fruit Puree</h4>
+                                <p class="text-xs text-slate-500">Juicy hand-picked seasonal fruits.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-white rounded-2xl shadow-sm border border-cyan-100">
+                            <div class="text-2xl p-2 bg-purple-100 rounded-xl text-purple-600">🌱</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Vegan Options</h4>
+                                <p class="text-xs text-slate-500">Creamy coconut milk sorbets.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Customer Reviews & Contact Form -->
+    <section id="reviews" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Testimonials Header -->
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+                <span class="text-pink-500 font-bold text-sm uppercase tracking-wider bg-pink-50 px-3 py-1 rounded-full">Customer Love</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-800">What Ice Cream Lovers Say</h2>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+                <div class="glass-card p-6 rounded-3xl border border-cyan-100 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        ★★★★★
+                    </div>
+                    <p class="text-slate-600 text-sm italic mb-4">"The Mint Chocolate Chill is absolute perfection! Super refreshing and not too sugary. Frosty Scoops is my go-to summer spot!"</p>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">Sarah Jenkins</h4>
+                            <p class="text-xs text-slate-400">Verified Foodie</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl border border-cyan-100 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        ★★★★★
+                    </div>
+                    <p class="text-slate-600 text-sm italic mb-4">"Finding delicious dairy-free ice cream used to be hard. Their Mango Coconut Sorbet changed the game for me. 10/10!"</p>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">Ali Raza</h4>
+                            <p class="text-xs text-slate-400">Vegan Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl border border-cyan-100 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        ★★★★★
+                    </div>
+                    <p class="text-slate-600 text-sm italic mb-4">"Quick delivery, amazing ice bucket packaging that keeps scoops frozen, and the Pistachio Dream flavor is legendary."</p>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">Emma Watson</h4>
+                            <p class="text-xs text-slate-400">Dessert Lover</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact & Order Section -->
+            <div id="contact" class="bg-gradient-to-br from-cyan-100/80 via-emerald-50 to-pink-100/60 p-8 sm:p-12 rounded-3xl shadow-lg border border-cyan-200">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-teal-700 font-bold text-xs uppercase tracking-wider bg-white/80 px-3 py-1 rounded-full">Get In Touch</span>
+                        <h2 class="font-heading text-3xl font-bold text-slate-800 mt-2 mb-4">Have Questions or Want Custom Catering?</h2>
+                        <p class="text-slate-600 text-sm mb-6">Send us a message for party catering orders, bulk scoops, or feedback. We'll reply within 2 hours!</p>
+                        
+                        <div class="space-y-4 text-sm text-slate-700">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></span>
+                                <span>123 Frosty Lane, Cold Town, ICE 567</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="w-9 h-9 rounded-full bg-pink-500 text-white flex items-center justify-center"><i class="fa-solid fa-phone"></i></span>
+                                <span>+1 (800) 555-SCOOP</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="w-9 h-9 rounded-full bg-cyan-500 text-white flex items-center justify-center"><i class="fa-solid fa-envelope"></i></span>
+                                <span>hello@frostyscoops.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm space-y-4">
+                        <h3 class="font-heading text-xl font-bold text-slate-800 mb-2">Send Us a Message</h3>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Your Name</label>
+                            <input type="text" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
+                            <input type="email" required placeholder="john@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Message / Event Inquiry</label>
+                            <textarea rows="3" required placeholder="Tell us about your order or party event..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-400 text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-bold hover:shadow-lg transition-all text-sm">
+                            Submit Message 🚀
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Sidebar Scoop Bucket / Cart -->
+    <div id="cartOverlay" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <aside id="cartSidebar" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Cart Header -->
+        <div class="p-5 border-b border-cyan-100 bg-cyan-50/50 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl">🍦</span>
+                <h3 class="font-heading text-xl font-bold text-slate-800">Your Scoop Bucket</h3>
+            </div>
+            <button id="closeCartBtn" class="text-slate-400 hover:text-slate-700 text-xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Dynamic Cart Items Rendered Here -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-5 border-t border-slate-100 bg-slate-50 space-y-3">
+            <div class="flex justify-between font-semibold text-slate-700">
+                <span>Total Amount:</span>
+                <span id="cartTotal" class="text-teal-600 text-xl font-bold">$0.00</span>
+            </div>
+            <button onclick="checkoutCart()" class="w-full py-3 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold transition-all shadow-md">
+                Checkout Scoop Bucket 🍨
+            </button>
+        </div>
+    </aside>
+
+    <!-- Quick View Product Modal -->
+    <div id="quickModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 relative shadow-2xl animate-float-slow">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modalContent">
+                <!-- Modal info dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl z-50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center space-x-2">
+        <span id="toastIcon">🍦</span>
+        <span id="toastMessage" class="text-sm font-medium">Added to Scoop Bucket!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <a href="#home" class="flex items-center space-x-2 mb-4">
+                        <span class="text-2xl">🍦</span>
+                        <span class="font-heading text-2xl font-bold text-white">Frosty Scoops</span>
+                    </a>
+                    <p class="text-xs text-slate-400 leading-relaxed">Handcrafted artisan ice creams, sorbets, and sundaes cooled to perfection with sweet love.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#home" class="hover:text-cyan-400">Home</a></li>
+                        <li><a href="#flavors" class="hover:text-cyan-400">All Flavors</a></li>
+                        <li><a href="#specials" class="hover:text-cyan-400">Special Deals</a></li>
+                        <li><a href="#about" class="hover:text-cyan-400">Our Story</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-3">Flavors Categories</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li>Creamy Classics</li>
+                        <li>Fruit Sorbets</li>
+                        <li>Vegan Delights</li>
+                        <li>Sundaes & Cones</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-3">Follow The Chill</h4>
+                    <div class="flex space-x-3 text-lg">
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-pink-500 text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-cyan-500 text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-teal-500 text-white transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-6 text-center text-xs text-slate-500">
+                &copy; 2026 Frosty Scoops Catalog. Designed with HTML, CSS & JavaScript. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Ice Cream Database
+        const flavorsData = [
+            {
+                id: 1,
+                title: "Mint Chocolate Chill",
+                category: "cream",
+                price: 399,
+                badge: "Bestseller",
+                badgeColor: "bg-emerald-500",
+                image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80",
+                description: "Cool garden mint churned with dark Belgian chocolate chips."
+            },
+            {
+                id: 2,
+                title: "Mango Passion Sorbet",
+                category: "fruit",
+                price: 425,
+                badge: "Vegan",
+                badgeColor: "bg-amber-500",
+                image: "https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?auto=format&fit=crop&w=600&q=80",
+                description: "Tangy Alphonso mango paired with tropical passionfruit juice."
+            },
+            {
+                id: 3,
+                title: "Velvet Strawberry Delight",
+                category: "cream",
+                price: 385,
+                badge: "Classic",
+                badgeColor: "bg-pink-500",
+                image: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=600&q=80",
+                description: "Fresh farm strawberries folded into velvety organic cream."
+            },
+            {
+                id: 4,
+                title: "Coconut Vegan Bliss",
+                category: "vegan",
+                price: 450,
+                badge: "Dairy-Free",
+                badgeColor: "bg-teal-500",
+                image: "https://images.unsplash.com/photo-1516559828984-fb3b99548b21?auto=format&fit=crop&w=600&q=80",
+                description: "Rich coconut cream infused with madagascar vanilla pods."
+            },
+            {
+                id: 5,
+                title: "Pistachio Royal Cone",
+                category: "sundae",
+                price: 499,
+                badge: "New",
+                badgeColor: "bg-purple-500",
+                image: "https://images.unsplash.com/photo-1580915411954-282cb1b0d780?auto=format&fit=crop&w=600&q=80",
+                description: "Roasted Sicilian pistachios served in a crispy cinnamon cone."
+            },
+            {
+                id: 6,
+                title: "Blueberry Frost Cream",
+                category: "fruit",
+                price: 410,
+                badge: "Popular",
+                badgeColor: "bg-cyan-500",
+                image: "https://images.unsplash.com/photo-1576506295286-5cda482453a2?auto=format&fit=crop&w=600&q=80",
+                description: "Chilled wild blueberry swirl with creamy vanilla base."
+            }
+        ];
+
+        // State variables
+        let cart = [];
+        let activeCategory = 'all';
+
+        // DOM Loaded Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFlavors();
+            setupEventListeners();
+            startCountdown();
+        });
+
+        function renderFlavors(filterText = '') {
+            const grid = document.getElementById('flavorGrid');
+            const noResults = document.getElementById('noResults');
+            grid.innerHTML = '';
+
+            const filtered = flavorsData.filter(item => {
+                const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+                const matchesSearch = item.title.toLowerCase().includes(filterText.toLowerCase()) || 
+                                      item.description.toLowerCase().includes(filterText.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+                filtered.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "glass-card rounded-3xl overflow-hidden card-hover border border-cyan-100 flex flex-col justify-between";
+                    card.innerHTML = `
+                        <div>
+                            <div class="relative overflow-hidden group">
+                                <img src="${item.image}" alt="${item.title}" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110">
+                                <span class="absolute top-3 left-3 ${item.badgeColor} text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md uppercase tracking-wider">
+                                    ${item.badge}
+                                </span>
+                                <button onclick="quickView(${item.id})" class="absolute bottom-3 right-3 bg-white/90 hover:bg-white text-slate-800 p-2.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <i class="fa-solid fa-eye text-sm"></i>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-heading text-lg font-bold text-slate-800">${item.title}</h3>
+                                <p class="text-slate-500 text-xs mt-1.5 line-clamp-2">${item.description}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-slate-100/60">
+                            <span class="font-heading text-xl font-bold text-teal-600">RS.${item.price.toFixed(2)}</span>
+                            <button onclick="addToCart(${item.id}, '${item.title}', ${item.price}, '${item.image}')" class="px-4 py-2 bg-gradient-to-r from-teal-400 to-cyan-500 hover:from-teal-500 hover:to-cyan-600 text-white font-semibold text-xs rounded-full shadow-sm hover:shadow-md transition-all flex items-center space-x-1">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
+                                <span>Add Scoop</span>
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        }
+
+        function setupEventListeners() {
+            // Category Filter Buttons
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.className = "filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-cyan-100";
+                    });
+                    btn.className = "filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-teal-500 text-white shadow-md";
+                    activeCategory = btn.dataset.category;
+                    renderFlavors(document.getElementById('searchInput').value);
+                });
+            });
+
+            // Search Bar Input
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                renderFlavors(e.target.value);
+            });
+
+            // Mobile Nav Toggle
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Cart Overlay & Sidebar Toggles
+            const cartBtn = document.getElementById('cartToggleBtn');
+            const closeCartBtn = document.getElementById('closeCartBtn');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const cartSidebar = document.getElementById('cartSidebar');
+
+            const openCart = () => {
+                cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                cartSidebar.classList.remove('translate-x-full');
+            };
+
+            const closeCart = () => {
+                cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+                cartSidebar.classList.add('translate-x-full');
+            };
+
+            cartBtn.addEventListener('click', openCart);
+            closeCartBtn.addEventListener('click', closeCart);
+            cartOverlay.addEventListener('click', closeCart);
+        }
+
+        function addToCart(id, title, price, image) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ id, title, price, image, quantity: 1 });
+            }
+            updateCartUI();
+            showToast(`Added ${title} to Bucket!`);
+        }
+
+        function updateCartQuantity(id, change) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cartItemsList');
+            const totalElem = document.getElementById('cartTotal');
+            const badge = document.getElementById('cartBadge');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            badge.textContent = totalItems;
+            totalElem.textContent = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <p class="text-4xl mb-2">🍨</p>
+                        <p class="text-sm">Your Scoop Bucket is empty!</p>
+                    </div>
+                `;
+            } else {
+                list.innerHTML = '';
+                cart.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = "flex items-center justify-between p-3 bg-slate-50 rounded-2xl border border-slate-100";
+                    row.innerHTML = `
+                        <div class="flex items-center space-x-3">
+                            <img src="${item.image}" class="w-12 h-12 rounded-xl object-cover">
+                            <div>
+                                <h4 class="font-bold text-xs text-slate-800">${item.title}</h4>
+                                <p class="text-xs text-teal-600 font-semibold">$${item.price.toFixed(2)}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateCartQuantity(${item.id}, -1)" class="w-6 h-6 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100">-</button>
+                            <span class="text-xs font-bold text-slate-700">${item.quantity}</span>
+                            <button onclick="updateCartQuantity(${item.id}, 1)" class="w-6 h-6 rounded-full bg-teal-500 text-xs font-bold text-white hover:bg-teal-600">+</button>
+                        </div>
+                    `;
+                    list.appendChild(row);
+                });
+            }
+        }
+
+        function checkoutCart() {
+            if (cart.length === 0) {
+                showToast("Your bucket is empty!");
+                return;
+            }
+            showToast("Order placed successfully! 🍦");
+            cart = [];
+            updateCartUI();
+            document.getElementById('cartOverlay').click();
+        }
+
+        // Quick View Modal Functionality
+        function quickView(id) {
+            const item = flavorsData.find(f => f.id === id);
+            if (!item) return;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <img src="${item.image}" class="w-full h-48 object-cover rounded-2xl mb-4">
+                <span class="${item.badgeColor} text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">${item.badge}</span>
+                <h3 class="font-heading text-2xl font-bold text-slate-800 mt-2">${item.title}</h3>
+                <p class="text-slate-500 text-xs mt-2">${item.description}</p>
+                <div class="flex items-center justify-between mt-6">
+                    <span class="font-heading text-2xl font-bold text-teal-600">$${item.price.toFixed(2)}</span>
+                    <button onclick="addToCart(${item.id}, '${item.title}', ${item.price}, '${item.image}'); closeModal();" class="px-5 py-2.5 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-full text-xs shadow-md">
+                        Add to Scoop Bucket
+                    </button>
+                </div>
+            `;
+            document.getElementById('quickModal').classList.remove('hidden');
+            document.getElementById('quickModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('quickModal').classList.add('hidden');
+            document.getElementById('quickModal').classList.remove('flex');
+        }
+
+        function startCountdown() {
+            let hours = 5, minutes = 42, seconds = 18;
+            setInterval(() => {
+                if (seconds > 0) {
+                    seconds--;
+                } else {
+                    seconds = 59;
+                    if (minutes > 0) {
+                        minutes--;
+                    } else {
+                        minutes = 59;
+                        if (hours > 0) hours--;
+                    }
+                }
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }, 1000);
+        }
+
+        function claimOffer() {
+            addToCart(99, 'Triple Berry Sundae Deluxe', 4.99, 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=200&q=80');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast("Thank you! Message sent successfully. 🍦");
+            e.target.reset();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
